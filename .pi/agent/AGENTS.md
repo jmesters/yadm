@@ -1,6 +1,6 @@
 # pi-only instructions
 
-The shared instructions are in `~/.claude/CLAUDE.md`, which pi-code loads; this file holds only what applies to pi.
+The shared instructions are in `~/.claude/CLAUDE.md`, which pi-kit's shared-rules extension loads; this file holds only what applies to pi.
 
 ## Delegating sub-tasks
 

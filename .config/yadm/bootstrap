@@ -202,7 +202,7 @@ if [[ $os == Darwin ]]; then
   fi
 fi
 
-# --- pi coding agent: pi itself, pi-code package and default model ----------
+# --- pi coding agent: pi itself and pi-kit ---------------------------------
 # The official installer puts pi in ~/.pi/agent and links ~/.local/bin/pi.
 # It needs Node.js 22.19+:
 #   macOS: Homebrew's node (in the formulae above), found as is.
@@ -220,17 +220,21 @@ if ! have pi; then
     echo "pi: install failed; run 'curl -fsSL https://pi.dev/install.sh | sh', then 'yadm bootstrap' again"
   fi
 fi
-# settings.json is not tracked (it holds local paths), so set the keys in place.
+# pi-kit (my own pi setup) lives in its own repo. Its install.sh merges
+# settings/user.json into the untracked ~/.pi/agent/settings.json (model,
+# theme, packages, with the clone path as a package, so the clone must stay
+# put) and does nothing once applied.
+pi_kit=$HOME/github/pi-kit
 if have pi; then
-  pi list 2>/dev/null | grep -q 'pi-code' || { log "pi: installing pi-code"; pi install npm:pi-code; }
-  pi_settings=$HOME/.pi/agent/settings.json
-  if have jq; then
-    mkdir -p "$(dirname "$pi_settings")"
-    [[ -s $pi_settings ]] || echo '{}' >"$pi_settings"
-    jq '.defaultProvider = "anthropic" | .defaultModel = "claude-opus-5-5" | .theme = "gruvbox"' "$pi_settings" >"$tmp/pi-settings.json" &&
-      mv "$tmp/pi-settings.json" "$pi_settings"
-  else
-    echo "pi: no jq, set defaultModel to anthropic/claude-opus-5-5 by hand"
+  if [[ ! -d $pi_kit ]]; then
+    log "pi-kit: cloning into $pi_kit"
+    mkdir -p "$(dirname "$pi_kit")"
+    git clone -q https://github.com/jmesters/pi-kit.git "$pi_kit" ||
+      echo "pi-kit: clone failed; clone jmesters/pi-kit to $pi_kit, then 'yadm bootstrap' again"
+  fi
+  if [[ -x $pi_kit/install.sh ]]; then
+    log "pi-kit: install"
+    "$pi_kit/install.sh" </dev/null || echo "pi-kit: install.sh failed; see above"
   fi
 fi
 
