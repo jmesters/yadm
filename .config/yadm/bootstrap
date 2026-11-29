@@ -34,9 +34,8 @@ mac_tools() {
     neovim tmux tmuxp starship zoxide fzf bat eza fastfetch yazi
     television tuios htop pgcli gh uv jq node
   )
-  # atuin and herdr are skipped if their own installers already put them in place
+  # atuin is skipped if its own installer already put it in place
   [[ -x $HOME/.atuin/bin/atuin ]] || formulae+=(atuin)
-  [[ -x $HOME/.local/bin/herdr ]] || formulae+=(herdr)
 
   local f missing=()
   for f in "${formulae[@]}"; do
@@ -155,7 +154,6 @@ linux_tools() {
   have atuin || fetch_bin atuin "$gh/atuinsh/atuin/releases/latest/download/atuin-$arch-unknown-linux-gnu.tar.gz"
   have uv || fetch_bin uv "$gh/astral-sh/uv/releases/latest/download/uv-$arch-unknown-linux-gnu.tar.gz" uv uvx
   have yazi || fetch_bin yazi "$gh/sxyazi/yazi/releases/latest/download/yazi-$arch-unknown-linux-gnu.zip" yazi ya
-  have herdr || fetch_bin herdr "$gh/herdrdev/herdr/releases/latest/download/herdr-linux-$arch"
   if ! have tv; then
     tag=$(latest_tag alexpasmantier/television)
     fetch_bin television "$gh/alexpasmantier/television/releases/download/$tag/tv-$tag-$arch-unknown-linux-gnu.tar.gz" tv
