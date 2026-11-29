@@ -41,6 +41,8 @@ fi
 (( $+commands[nvim] )) && alias vim='nvim'
 alias eks-customer='kubectl config use-context customer'
 alias eks-jobs='kubectl config use-context jobs'
+# WordPress RDS master password (rotated every 7 days by RDS) -> clipboard
+alias wp-db-master-pw="aws secretsmanager get-secret-value --profile geopostcodes --region us-east-1 --secret-id \"\$(aws rds describe-db-instances --profile geopostcodes --region us-east-1 --db-instance-identifier terraform-20200508083227805500000001 --query 'DBInstances[0].MasterUserSecret.SecretArn' --output text)\" --query SecretString --output text | jq -r .password | pbcopy && echo 'WordPress RDS master password copied'"
 
 # --- Functions -------------------------------------------------------------
 # yazi, and cd to the folder you quit in
