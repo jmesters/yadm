@@ -220,20 +220,38 @@ if ! have pi; then
     echo "pi: install failed; run 'curl -fsSL https://pi.dev/install.sh | sh', then 'yadm bootstrap' again"
   fi
 fi
-# pi-kit (my own pi setup) lives in its own repo. Its install.sh merges
-# settings/user.json into the untracked ~/.pi/agent/settings.json (model,
-# theme, packages, with the clone path as a package, so the clone must stay
-# put) and does nothing once applied.
-pi_kit=$HOME/github/pi-kit
+# pi-kit (my own pi setup) lives in its own private repo. Its install.sh
+# merges settings/user.json into the untracked ~/.pi/agent/settings.json
+# (model, theme, packages, with the clone path as a package, so the clone
+# must stay put). Re-running it applies what changed and is a no-op
+# otherwise; to update: cd to the clone, git pull, ./install.sh.
+# One clone per machine: $PI_KIT_DIR, else the one pi already loads, else
+# the default for this OS.
+pi_kit_dir() {
+  local p
+  if [[ -n ${PI_KIT_DIR:-} ]]; then echo "$PI_KIT_DIR"; return; fi
+  if [[ -f $HOME/.pi/agent/settings.json ]]; then
+    while IFS= read -r p; do
+      [[ $(jq -r '.name // empty' "$p/package.json" 2>/dev/null) == pi-kit ]] && { echo "$p"; return; }
+    done < <(jq -r '(.packages // [])[] | select(test("^[a-z]+:") | not)' "$HOME/.pi/agent/settings.json" 2>/dev/null)
+  fi
+  if [[ $os == Darwin ]]; then echo "$HOME/Documents/GitHub.nosync/pi-kit"; else echo "$HOME/github/pi-kit"; fi
+}
 if have pi; then
+  pi_kit=$(pi_kit_dir)
   if [[ ! -d $pi_kit ]]; then
-    log "pi-kit: cloning into $pi_kit"
-    mkdir -p "$(dirname "$pi_kit")"
-    git clone -q https://github.com/jmesters/pi-kit.git "$pi_kit" ||
-      echo "pi-kit: clone failed; clone jmesters/pi-kit to $pi_kit, then 'yadm bootstrap' again"
+    # Private repo: clone through gh's login, never prompt for a password.
+    if gh auth status >/dev/null 2>&1; then
+      log "pi-kit: cloning into $pi_kit"
+      mkdir -p "$(dirname "$pi_kit")"
+      GIT_TERMINAL_PROMPT=0 gh repo clone jmesters/pi-kit "$pi_kit" -- -q ||
+        echo "pi-kit: clone failed; clone jmesters/pi-kit to $pi_kit, then 'yadm bootstrap' again"
+    else
+      echo "pi-kit: run 'gh auth login', then 'yadm bootstrap' again"
+    fi
   fi
   if [[ -x $pi_kit/install.sh ]]; then
-    log "pi-kit: install"
+    log "pi-kit: install ($pi_kit)"
     "$pi_kit/install.sh" </dev/null || echo "pi-kit: install.sh failed; see above"
   fi
 fi
