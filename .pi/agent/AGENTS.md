@@ -1,8 +1,24 @@
-# pi-only instructions
+# Global instructions for pi
 
-The shared instructions are in `~/.claude/CLAUDE.md`, which pi-kit's shared-rules extension loads; this file holds only what applies to pi.
+pi's global rules. Claude Code keeps its own in `~/.claude/CLAUDE.md`; the rules both need (answer style, commit messages) are duplicated, so change them in both places. Argus rules come from pi-kit's argus extension. Subagents get this file too (pi-kit sets `subagents.defaultInheritGlobalContext`).
+
+## Answer style
+
+Use emojis as visual anchors on main points only: at most one per heading or key bullet, and none in prose, code, commit messages, PRs or files.
+Use a consistent set: ✅ done/healthy, ⚠️ warning/caveat, ❌ failed/blocked, 🔍 finding, 👉 next step / action for me, 💡 tip.
+Short answers (a few lines) get none.
+
+## Commit messages
+
+Subject line: imperative, 50 characters or fewer (72 max), no trailing period. Put the why and the details in the body, after a blank line, wrapped at about 72 columns. Pass them with separate `-m` flags (`git commit -m "subject" -m "body"`). Apply the same split to PR titles and descriptions.
+
+## Long-running commands
+
+Give every command that might run long or hang (scripts, builds, crawls, downloads, test suites, network calls) a timeout sized to its expected duration. Start anything that may take more than about 30 seconds with `bg_run` (no `nohup`, `&` or output redirection: the job log keeps the output) and let its exit message wake you instead of polling. Print progress in long scripts you write, so a stall is visible in the log.
 
 ## Delegating sub-tasks
+
+This applies to the top-level session only: a subagent does its own task and doesn't delegate further.
 
 Once you have done the higher-level work (understanding the problem, design, deciding exactly what to change), you may hand well-specified, self-contained sub-tasks to the `worker` subagent (runs on Sonnet) with the `subagent` tool, in parallel mode when they are independent. Give it precise instructions (files, expected change, how to verify). Keep design decisions, ambiguous work and the final review of its output yourself. Don't delegate when doing the work directly is just as fast.
 
