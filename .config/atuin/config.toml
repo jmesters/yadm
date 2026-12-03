@@ -172,7 +172,25 @@ enter_accept = true
 ## Alternatively, set env NO_MOTION=true
 # prefers_reduced_motion = false
 
+## --- Customisations (rest of the file is the commented default) ---
+# Inside a git repo, Ctrl-R and Up start scoped to that repo; Ctrl-R again cycles to global.
+workspaces = true
+search_mode = "fuzzy"
+style = "compact"
+inline_height = 25
+show_preview = true
+keymap_mode = "vim-insert"
+# Not saved to history (regexes). `z` is kept on purpose.
+history_filter = [
+  "^ls$",
+  "^exit$",
+  "^clear$",
+  "secretsmanager get-secret-value",
+]
+
 [stats]
+common_subcommands = ["terraform", "kubectl", "aws", "pnpm", "git", "docker", "yadm", "npm", "cargo", "go", "systemctl", "tmux"]
+ignored_commands = ["ls", "exit", "clear", "cd"]
 ## Set commands where we should consider the subcommand for statistics. Eg, kubectl get vs just kubectl
 # common_subcommands = [
 #   "apt",
@@ -219,7 +237,7 @@ enter_accept = true
 # Enable sync v2 by default
 # This ensures that sync v2 is enabled for new installs only
 # In a later release it will become the default across the board
-records = true
+# (removed: 18.26 always uses sync v2 and warns about this key)
 
 [preview]
 ## which preview strategy to use to calculate the preview height (respects max_preview_height).
