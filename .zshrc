@@ -6,6 +6,7 @@ export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME=""                      # starship draws the prompt
 zstyle ':omz:update' mode auto
 SHOW_AWS_PROMPT=false             # keep the aws plugin out of the prompt
+ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20  # no suggestions on long pasted commands
 
 # Extra completions generated locally (deno…)
 fpath=($HOME/.zfunc $fpath)
