@@ -1,6 +1,6 @@
 # Global instructions for pi
 
-pi's global rules. Claude Code keeps its own in `~/.claude/CLAUDE.md`; the rules both need (answer style, commit messages) are duplicated, so change them in both places. Argus rules come from pi-kit's argus extension. Subagents get this file too (pi-kit sets `subagents.defaultInheritGlobalContext`).
+pi's global rules. Claude Code keeps its own in `~/.claude/CLAUDE.md`; the rules both need (answer style, commit messages, Python scripts) are duplicated, so change them in both places. Argus rules come from pi-kit's argus extension. Subagents get this file too (pi-kit sets `subagents.defaultInheritGlobalContext`).
 
 ## Answer style
 
@@ -16,6 +16,10 @@ Subject line: imperative, 50 characters or fewer (72 max), no trailing period. P
 
 Give every command that might run long or hang (scripts, builds, crawls, downloads, test suites, network calls) a timeout sized to its expected duration. Start anything that may take more than about 30 seconds with `bg_run` (no `nohup`, `&` or output redirection: the job log keeps the output) and let its exit message wake you instead of polling. Print progress in long scripts you write, so a stall is visible in the log.
 
+
+## Python scripts
+
+A Python script committed to a repo (not a throwaway run once and deleted) runs through `uv`: `#!/usr/bin/env -S uv run --script` shebang, an inline PEP 723 `# /// script` block, executable bit set. Run `uvx ruff check <file>` before committing it, with the repo's ruff config if it has one, and fix what it finds in the lines you wrote. Don't run `ruff format` on files you didn't write, or in a repo that doesn't already use it: a whole-file reformat buries the real change.
 ## Delegating sub-tasks
 
 This applies to the top-level session only: a subagent does its own task and doesn't delegate further.
