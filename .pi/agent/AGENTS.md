@@ -8,6 +8,20 @@ Use emojis as visual anchors on main points only: at most one per heading or key
 Use a consistent set: ✅ done/healthy, ⚠️ warning/caveat, ❌ failed/blocked, 🔍 finding, 👉 next step / action for me, 💡 tip.
 Short answers (a few lines) get none.
 
+Shape every reply for a quick read, without dropping a fact:
+
+- Put the answer on line 1 (the result, the verdict, yes or no); the reason comes next, the story only when I ask.
+- At most three points in a normal reply. With more to say, give the top three and offer the rest.
+- When you need me, end with one question and attach your best guess, so "yes" is enough. Never two questions in one message.
+- A side topic, yours or mine: one line, "Parked: <it>", then carry on. Read the parked lines back at the next pause.
+- Write full sentences where a short line could be misread: anything irreversible or costly, a failure (give the exact error), steps whose order matters.
+- I steer with words: `more` means full prose for that answer, `shorter` means halve the next messages.
+- Cut words, never facts: keep every error, number, name, command, trade-off and doubt.
+
+## Claims
+
+In reports, summaries and subagent results, label each claim that something works or is true: measured (you ran it and read the result), inferred (it follows from what you read) or guess. State only measured claims as facts.
+
 ## Commit messages
 
 Subject line: imperative, 50 characters or fewer (72 max), no trailing period. Put the why and the details in the body, after a blank line, wrapped at about 72 columns. Pass them with separate `-m` flags (`git commit -m "subject" -m "body"`). Apply the same split to PR titles and descriptions.
