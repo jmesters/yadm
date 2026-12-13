@@ -22,7 +22,7 @@ Shape every reply for a quick read, without dropping a fact:
 
 ## Claims
 
-In reports, summaries and subagent results, label each claim that something works or is true: measured (you ran it and read the result), inferred (it follows from what you read) or guess. State only measured claims as facts.
+In reports, summaries and subagent results, label each claim that something works or is true: measured (you ran it and read the result), inferred (it follows from what you read) or guess. State only measured claims as facts. The label tells me what I can rely on and what I still need to check.
 
 ## Commit messages
 
@@ -30,12 +30,12 @@ Subject line: imperative, 50 characters or fewer (72 max), no trailing period. P
 
 ## Long-running commands
 
-Give every command that might run long or hang (scripts, builds, crawls, downloads, test suites, network calls) a timeout sized to its expected duration. Start anything that may take more than about 30 seconds with `bg_run` (no `nohup`, `&` or output redirection: the job log keeps the output) and let its exit message wake you instead of polling. Print progress in long scripts you write, so a stall is visible in the log.
-
+Print progress in long scripts you write, so a stall is visible in the log.
 
 ## Python scripts
 
-A Python script committed to a repo (not a throwaway run once and deleted) runs through `uv`: `#!/usr/bin/env -S uv run --script` shebang, an inline PEP 723 `# /// script` block, executable bit set. Run `uvx ruff check <file>` before committing it, with the repo's ruff config if it has one, and fix what it finds in the lines you wrote. Don't run `ruff format` on files you didn't write, or in a repo that doesn't already use it: a whole-file reformat buries the real change.
+A Python script committed to a repo (not a throwaway run once and deleted) runs through `uv`: `#!/usr/bin/env -S uv run --script` shebang, an inline PEP 723 `# /// script` block, executable bit set, so the script carries its own dependencies and runs anywhere without a setup step. Run `uvx ruff check <file>` before committing it, with the repo's ruff config if it has one, and fix what it finds in the lines you wrote: it is good practice and keeps the code tidy. Don't run `ruff format` on files you didn't write, or in a repo that doesn't already use it: a whole-file reformat buries the real change.
+
 ## Delegating sub-tasks
 
 This applies to the top-level session only: a subagent does its own task and doesn't delegate further.
