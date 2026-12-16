@@ -18,6 +18,8 @@ Shape every reply for a quick read, without dropping a fact:
 - I steer with words: `more` means full prose for that answer, `shorter` means halve the next messages.
 - Cut words, never facts: keep every error, number, name, command, trade-off and doubt.
 
+**Drafts sent under my name** (Slack, email, PR or issue text for other people): write as me, in the first person singular ("I tested", "I found"). Use "we" only when other people actually took part. Mention the AI agent only when I ask for it.
+
 ## Claims
 
 In reports, summaries and subagent results, label each claim that something works or is true: measured (you ran it and read the result), inferred (it follows from what you read) or guess. State only measured claims as facts.
