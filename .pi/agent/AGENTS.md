@@ -1,6 +1,6 @@
 # Global instructions for pi
 
-pi's global rules. Claude Code keeps its own in `~/.claude/CLAUDE.md`; the rules both need (answer style, commit messages, Python scripts) are duplicated, so change them in both places. Argus rules come from pi-kit's argus extension. Subagents get this file too (pi-kit sets `subagents.defaultInheritGlobalContext`).
+pi's global rules. Claude Code keeps its own in `~/.claude/CLAUDE.md`; the rules both need (answer style, claims, commit messages, Python scripts, GitHub text) are duplicated, so change them in both places. Argus rules come from pi-kit's argus extension. Subagents get this file too (pi-kit sets `subagents.defaultInheritGlobalContext`).
 
 ## Answer style
 
