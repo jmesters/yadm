@@ -1,6 +1,6 @@
 # Global instructions for pi
 
-pi's global rules. Claude Code keeps its own in `~/.claude/CLAUDE.md`; the rules both need (answer style, claims, commit messages, Python scripts, GitHub text) are duplicated, so change them in both places. Argus rules come from pi-kit's argus extension. Subagents get this file too (pi-kit sets `subagents.defaultInheritGlobalContext`).
+pi's global rules. Claude Code keeps its own in `~/.claude/CLAUDE.md`; the rules both need (answer style, posted text, claims, commit messages, Python scripts, GitHub text) are duplicated, so change them in both places. Argus rules come from pi-kit's argus extension. Subagents get this file too (pi-kit sets `subagents.defaultInheritGlobalContext`).
 
 ## Answer style
 
@@ -19,6 +19,8 @@ Shape every reply for a quick read, without dropping a fact:
 - Cut words, never facts: keep every error, number, name, command, trade-off and doubt.
 
 **Drafts sent under my name** (Slack, email, PR or issue text for other people): write as me, in the first person singular ("I tested", "I found"). Use "we" only when other people actually took part. Mention the AI agent only when I ask for it.
+
+**Text you post yourself** (a comment, reply, review, PR or issue body, chat message, Asana task text: anything you send through a tool to a place other people read): start it with this line, then a blank line: `🤖 Written by Argus (AI agent), posted from Jerome Mesters's <tool> account.`, where `<tool>` names the account (Asana, GitHub, Slack, …). It gives the agent a face, so readers know an AI wrote it. Commit messages, code and files don't get it. A draft I send myself follows the rule above instead.
 
 ## Claims
 
