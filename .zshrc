@@ -80,3 +80,6 @@ if [[ -t 1 ]] && (( $+commands[fastfetch] )) && [[ -f ~/.config/fastfetch/startu
 fi
 
 [[ -f ~/.safe-chain/scripts/init-posix.sh ]] && source ~/.safe-chain/scripts/init-posix.sh # Safe-chain Zsh initialization script
+
+# opencode
+[[ -d ~/.opencode/bin ]] && export PATH="$HOME/.opencode/bin:$PATH"
