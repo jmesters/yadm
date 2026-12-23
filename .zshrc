@@ -76,7 +76,7 @@ update() {
 
 # --- Greeting (real terminals only) ----------------------------------------
 if [[ -t 1 ]] && (( $+commands[fastfetch] )) && [[ -f ~/.config/fastfetch/startup-message.jsonc ]]; then
-  fastfetch -c ~/.config/fastfetch/startup-message.jsonc --logo ~/.config/fastfetch/gpc-logo2
+  fastfetch -c ~/.config/fastfetch/startup-message.jsonc
 fi
 
 [[ -f ~/.safe-chain/scripts/init-posix.sh ]] && source ~/.safe-chain/scripts/init-posix.sh # Safe-chain Zsh initialization script
